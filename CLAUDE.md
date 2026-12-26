@@ -1,4 +1,8 @@
-# Claude instructions for ~/.config
+# Configuration changes
 
-- You may create, edit, move, and delete files in this repo at free will — no need to ask first.
-- EXCEPTION: never run `git add`, `git commit`, or `git push` unless I explicitly ask you to in that conversation. Staging, committing, and pushing are always my call.
+Use a separate Git worktree for changes. Leave the active configuration,
+its index, stash, untracked files and ignored files untouched.
+
+Files in the worktree may be created, edited, moved or deleted as needed.
+Run `git add`, `git commit` or `git push` only when the user explicitly
+requests that operation in the current conversation.
