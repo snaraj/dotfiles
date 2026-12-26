@@ -63,7 +63,7 @@ exec zsh
 Single item instead: take just its folder plus the matching lines of
 `zsh/variables.zsh`.
 
-## Install — Ubuntu (e.g. matching the setup on the pie)
+## Install — Ubuntu
 
 Same clone + zshenv + plugins as above, then:
 
