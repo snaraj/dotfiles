@@ -1,8 +1,8 @@
-# Claude instructions for ~/.config
+# Configuration changes
 
-This repo's only working copy is the live config directory every shell, terminal and editor here reads.
+Use a separate Git worktree for changes. Leave the active configuration,
+its index, stash, untracked files and ignored files untouched.
 
-- Change tracked configuration only on a branch in a separate worktree (`git worktree add`), delivered as a pull request.
-- Never switch, reset, rebase or otherwise move the live working copy's branch or index, and never touch the stash.
-- Never delete or modify untracked or gitignored files: they hold machine-local credentials and tool state.
-- Never run `git add`, `git commit` or `git push` in the live working copy unless I explicitly ask in that conversation; that is always my call.
+Files in the worktree may be created, edited, moved or deleted as needed.
+Run `git add`, `git commit` or `git push` only when the user explicitly
+requests that operation in the current conversation.

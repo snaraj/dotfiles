@@ -103,6 +103,12 @@ else
     check "unwritable dir, no old file: falls back to the old path" "$(histfile_in $h)" "$h/$OLD"
     check "unwritable dir, no old file: exactly one stderr line" "$(lines_in $h/stderr)" "1"
 
+    h=$(new_home read-only)
+    print -r -- old-line > $h/$OLD
+    chmod 400 $h/$OLD
+    check "read-only: keep the old location" "$(histfile_in $h)" "$h/$OLD"
+    check "read-only: do not relocate the file" "$(slurp $h/$OLD)|$(exists $h/$NEW)" "old-line|no"
+
     h=$(new_home uncreatable)
     mkdir -p $h/ro && chmod 500 $h/ro
     check "uncreatable dir, no old file: falls back to the old path" "$(histfile_in $h $h/ro/state)" "$h/$OLD"
@@ -112,6 +118,27 @@ fi
 # --- 6. XDG_STATE_HOME is honoured --------------------------------------------
 h=$(new_home xdg)
 check "XDG_STATE_HOME set: history goes under it" "$(histfile_in $h $h/state)" "$h/state/zsh/history"
+
+h=$(new_home relative)
+check "relative state is ignored" "$(cd $h && histfile_in $h relative)" "$h/$NEW"
+check "relative state never creates directories in the working tree" "$(exists $h/relative)" no
+
+h=$(new_home in-config)
+ln -s $h/.config $h/alias
+for state in $h/.config/state $h/alias/state; do
+    check "state inside the checkout is ignored" "$(histfile_in $h $state)" "$h/$NEW"
+done
+check "no state directory in the checkout" "$(exists $h/.config/state)" no
+
+h=$(new_home non-file)
+mkdir $h/$OLD
+check "do not relocate a directory" "$(histfile_in $h)|$(exists $h/$OLD)" "$h/$OLD|yes"
+
+h=$(new_home linked)
+print -r -- old-line > $h/$OLD
+mkdir -p $h/.local/state/zsh
+ln -s $h/.config/other $h/$NEW
+check "do not replace or write through a dangling link" "$(histfile_in $h)|$(slurp $h/$OLD)" "$h/$OLD|old-line"
 
 # --- 7. an interactive shell with the shipped .zshrc history options ---------
 h=$(new_home interactive)

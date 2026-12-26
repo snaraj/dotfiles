@@ -7,9 +7,7 @@ source $ZDOTDIR/variables.zsh
 # Use emacs-style line editing (EDITOR=nvim would otherwise switch zsh into vi mode)
 bindkey -e
 
-# History behavior: write each command as it runs, drop duplicates, squeeze
-# extra blanks, and never record a command typed with a leading space (the way
-# to run one that carries a secret).
+# Save commands as they run, except those starting with a space.
 setopt INC_APPEND_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE
 
 # Completion cache + the once-a-day compinit security audit. Its own file so
@@ -28,7 +26,7 @@ ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS=()
 source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # local binaries (the theme CLI installs here)
-# Deliberately first: anything that can write here shadows system commands (fine on a single-user laptop).
+# Commands installed here take precedence over system commands.
 export PATH="$HOME/.local/bin:$PATH"
 
 # starship prompt — init script cached (was `eval "$(starship init zsh)"`, a

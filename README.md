@@ -9,8 +9,12 @@ gitignored.
 - `.zshrc` — plugins, cached completions (kubectl/helm), starship, history search
 - `aliases.zsh` — kubectl (`k`, `kgp`, `kdp`, `kn`), eza `ls`, nvim, kitten ssh
 - `variables.zsh` — env vars (paths for starship, wallpapers, kitty, scripts);
-  history lives in `~/.local/state/zsh/history` (moved there once from
-  `zsh/.zsh_history`)
+  history lives in `$XDG_STATE_HOME/zsh/history` (defaults to
+  `~/.local/state/zsh/history`). Relative paths and paths inside the
+  checkout are ignored. On first use, a writable history file moves from
+  `zsh/.zsh_history` only if the destination is absent. If both files
+  exist the new one is used and the old one is left alone. Leading spaces
+  exclude commands from saved history and extra blanks are compressed.
 - `local.zsh` — yours, gitignored: machine-only values such as
   `FIREFOX_PROFILE=<profile dir name>`
 - `zshenv` — copy to `~/.zshenv` (sets ZDOTDIR + brew env; the entry point)
